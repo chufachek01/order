@@ -626,6 +626,60 @@ let formData = $(this).serializeArray();
 
 
 
+<section class="platform-update" style="padding: 40px 0;">
+    <div class="container">
+        <div class="platform-update__content">
+            <h2 class="sec_title">Обновленная структура платформы</h2>
+            <p>
+                Теперь аккаунт создается без немедленного выбора тарифа: в профиле можно вести несколько компаний,
+                а тарифы и лимиты привязаны к каждой компании отдельно. Это удобно для холдингов и SMB, где один
+                аккаунт управляет несколькими юридическими лицами.
+            </p>
+
+            <h3>Авторизация и профиль</h3>
+            <ul>
+                <li>Регистрация/вход по email и паролю или через Google.</li>
+                <li>После входа открывается профиль с дашбордом и списком компаний (изначально пустой).</li>
+                <li>На компанию предоставляется пробный период 14 дней без глобального тарифа.</li>
+            </ul>
+            <p>
+                Подробнее о стартовой работе: <a href="https://support.moysklad.ru/hc/ru/articles/202968586-%D0%9D%D0%B0%D1%87%D0%B0%D0%BB%D0%BE-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener noreferrer">support.moysklad</a>.
+            </p>
+
+            <h3>Компании: создание и управление</h3>
+            <ul>
+                <li>В разделе «Компании» — таблица с названием, статусом тарифа и количеством складов.</li>
+                <li>Форма создания: название, ИНН, адрес, описание, валюта (₽ по умолчанию).</li>
+                <li>После создания — переход в настройки компании для тарифа и складов.</li>
+                <li>Переключение активной компании — через dropdown в хедере.</li>
+                <li>Роли аккаунта: владелец по умолчанию, приглашение пользователей по email с ролями per компания.</li>
+            </ul>
+
+            <h3>Настройки компании: тарифы и склады</h3>
+            <ul>
+                <li><strong>Тариф</strong>: Бесплатный / Старт / Про, оплата и лимиты на компанию, активация мгновенная.</li>
+                <li><strong>Склады</strong>: список и форма добавления (название, адрес, ячейки), лимиты зависят от тарифа.</li>
+                <li>Удаление склада возможно только если он пустой.</li>
+            </ul>
+            <p>
+                Практики по управлению складами: <a href="https://geones.ru/1s-unf/sklad/" target="_blank" rel="noopener noreferrer">geones.ru</a>.
+            </p>
+
+            <h3>Интеграция с остальными механиками</h3>
+            <ul>
+                <li>Все операции (товары, приемка, журнал) выполняются в контексте выбранной компании и склада.</li>
+                <li>Журнал фильтруется по компании; уведомления приходят per компания (например, низкие запасы).</li>
+                <li>Дашборд отображает агрегаты по активной компании или по всем компаниям.</li>
+                <li>Данные изолируются по tenant_id в БД, как в multi-tenant практике.</li>
+            </ul>
+            <p>
+                Дополнительно: <a href="https://prowizard.store/company/articles/moysklad_instruktsiya_kak_rabotat_v_programme/" target="_blank" rel="noopener noreferrer">prowizard</a>,
+                <a href="https://support.moysklad.ru/hc/ru/sections/360001917137-%D0%97%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE-%D1%81-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%D0%BE%D0%BC" target="_blank" rel="noopener noreferrer">support.moysklad</a>.
+            </p>
+        </div>
+    </div>
+</section>
+
 <section class="banner_slider" style="padding-bottom: 0;">
     <img src="/local/restore/img/bg3.png" alt="" class="bg3">
     <div class="container">
@@ -893,4 +947,5 @@ $APPLICATION->IncludeComponent(
         </div>
     </div>
     <img src="/local/restore/img/bg1.png" alt="" class="bg1">
+</section>
 </section>
